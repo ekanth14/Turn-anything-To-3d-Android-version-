@@ -1,0 +1,13 @@
+[package]
+name = "scan-cli"
+description = "Lightweight CLI for reconstructing Pixel 9 / Android house-capture/5 bundles and exporting Blender-ready geometry"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+scan-core = { path = "../scan-core" }
+serde_json.workspace = true

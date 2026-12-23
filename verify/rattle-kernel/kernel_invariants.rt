@@ -1,0 +1,70 @@
+//! Standalone Rattle-dialect (research preview) invariant mirror of core checks
+//! implemented for production in `crates/scan-core/src/{glb,ply,safe_zip}.rs`.
+//!
+//! Note: NOT compiled in this repo's CI or on Android ARM64. Requires a bootstrapped
+//! `anthropics/rattle` x86-64 Linux toolchain (32 GiB RAM, Bazel).
+
+#![dialect(Rust)]
+
+/// GLB header magic "glTF" (0x46546C67) and version 2.
+pub const GLB_MAGIC: u32 = 0x4654_6C67;
+pub const GLB_VERSION: u32 = 2;
+pub const GLB_HEADER_BYTES: usize = 12;
+
+/// Pure contract: verify a GLB buffer contains a valid header and aligned JSON chunk
+/// without overflowing or indexing out of bounds.
+pub fn glb_header_bounds_valid(
+    total_bytes: usize,
+    magic: u32,
+    version: u32,
+    declared_len: u32,
+    json_chunk_len: u32,
+) -> bool {
+    if total_bytes < GLB_HEADER_BYTES + 8 {
+        return false;
+    }
+    if magic != GLB_MAGIC || version != GLB_VERSION {
+        return false;
+    }
+    if (declared_len as usize) != total_bytes {
+        return false;
+    }
+    let Some(json_end) = (GLB_HEADER_BYTES + 8usize).checked_add(json_chunk_len as usize) else {
+        return false;
+    };
+    json_end <= total_bytes && (json_chunk_len % 4 == 0)
+}
+
+/// Pure contract: PLY byte size check preventing integer overflow when multiplying
+/// `vertex_count * vertex_stride + face_count * face_stride`.
+pub fn ply_payload_fits(
+    payload_bytes: usize,
+    vertex_count: usize,
+    vertex_stride: usize,
+    face_count: usize,
+    face_stride: usize,
+) -> bool {
+    let Some(v_bytes) = vertex_count.checked_mul(vertex_stride) else {
+        return false;
+    };
+    let Some(f_bytes) = face_count.checked_mul(face_stride) else {
+        return false;
+    };
+    let Some(total) = v_bytes.checked_add(f_bytes) else {
+        return false;
+    };
+    total <= payload_bytes
+}
+
+/// Pure contract: reject obvious traversal characters in a single archive path byte slice.
+pub fn entry_has_no_nul_or_leading_slash(bytes: &[u8]) -> bool {
+    if bytes.is_empty() || bytes[0] == b'/' || bytes[0] == b'\\' {
+        return false;
+    }
+    for &b in bytes {
+        if b == 0 {
+            return false;
+        }
+    }
+    true
+}

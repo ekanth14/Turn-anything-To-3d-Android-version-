@@ -1,0 +1,18 @@
+[package]
+name = "scan-jni"
+description = "Panic-guarded JNI bridge exposing scan-core to the Pixel 9 / Android Kotlin shell"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+name = "scan_core_jni"
+crate-type = ["cdylib", "rlib"]
+
+[lints]
+workspace = true
+
+[dependencies]
+jni.workspace = true
+scan-core = { path = "../scan-core" }
+serde_json.workspace = true
