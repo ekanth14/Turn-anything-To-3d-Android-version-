@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7f9fb" />
+    <link rel="icon" href="data:," />
+    <title>Turn3D Viewer</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-glyph" aria-hidden="true"></span>
+        <span>Turn3D Viewer</span>
+      </div>
+      <output id="status" class="status" aria-live="polite">Loading Sample Studio…</output>
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="inspector">
+        Controls
+      </button>
+    </header>
+
+    <div class="workspace">
+      <aside id="inspector" class="inspector" aria-label="Scene controls">
+        <section class="panel-section">
+          <h2>Active scene</h2>
+          <p id="scene-name" class="scene-name">Sample Studio</p>
+          <p id="scene-dims" class="meta tabular">4.20 m x 3.40 m x 2.70 m</p>
+          <label class="file-btn" for="model-input">Open local GLB or PLY</label>
+          <input id="model-input" type="file" accept=".glb,.gltf,.ply" hidden />
+        </section>
+
+        <section class="panel-section">
+          <h2>View mode</h2>
+          <div class="btn-grid" role="group" aria-label="View mode">
+            <button type="button" data-mode="dollhouse" class="active" aria-pressed="true">Dollhouse</button>
+            <button type="button" data-mode="layout" aria-pressed="false">Layout</button>
+            <button type="button" data-mode="knolling" aria-pressed="false">Knolling</button>
+            <button type="button" data-mode="walk" aria-pressed="false">Walk</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Surface source</h2>
+          <div class="btn-grid" role="group" aria-label="Surface source">
+            <button type="button" data-source="rebuilt" class="active" aria-pressed="true">Rebuilt</button>
+            <button type="button" data-source="scan" aria-pressed="false">Scan</button>
+            <button type="button" data-source="overlay" aria-pressed="false">Overlay</button>
+            <button type="button" data-source="wireframe" aria-pressed="false">Wireframe</button>
+          </div>
+        </section>
+
+        <section class="panel-section">
+          <h2>Camera</h2>
+          <div class="btn-grid" role="group" aria-label="Camera presets">
+            <button type="button" data-view="home">Home</button>
+            <button type="button" data-view="top">Top</button>
+            <button type="button" data-view="front">Front</button>
+            <button type="button" data-view="side">Side</button>
+          </div>
+          <output id="cam-readout" class="meta tabular readout">x 0.00  y 0.00  z 0.00</output>
+          <button id="copy-link" type="button" class="secondary-btn">Copy view link</button>
+        </section>
+
+        <section class="panel-section">
+          <h2>Blender export</h2>
+          <p class="hint">Exports unbatched named objects (Floor, Ceiling, Wall_0..N, Furniture) at 1 unit = 1 m.</p>
+          <button id="export-glb" type="button" class="primary-btn">Export GLB for Blender</button>
+          <button id="export-obj" type="button" class="secondary-btn">Export OBJ</button>
+          <output id="export-status" class="meta" aria-live="polite"></output>
+        </section>
+
+        <section class="panel-section footer-hints">
+          <p class="hint">Drag to orbit, scroll to zoom, right-drag to pan. In Walk mode use WASD keys.</p>
+          <p class="hint">Drop a .glb or .ply file from Pixel 9, scan-cli, or Blender onto the canvas.</p>
+        </section>
+      </aside>
+
+      <main id="stage" class="stage" aria-label="Interactive 3D viewport">
+        <canvas id="scene-canvas" tabindex="0" aria-label="3D room canvas. Drag to orbit, scroll to zoom, Home resets view."></canvas>
+        <section id="layout-view" class="layout-view" hidden aria-label="Overhead 2D floor plan"></section>
+        <div id="drop-overlay" class="drop-overlay" hidden aria-hidden="true">
+          <p>Drop GLB or PLY model to inspect</p>
+        </div>
+      </main>
+    </div>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

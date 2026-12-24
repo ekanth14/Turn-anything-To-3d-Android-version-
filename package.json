@@ -1,0 +1,19 @@
+{
+  "name": "turn-anything-to-3d-android",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config apps/room-viewer/vite.config.ts",
+    "build": "tsc --noEmit && vite build --config apps/room-viewer/vite.config.ts",
+    "preview": "vite preview --config apps/room-viewer/vite.config.ts"
+  },
+  "dependencies": {
+    "three": "0.172.0"
+  },
+  "devDependencies": {
+    "@types/three": "0.172.0",
+    "typescript": "5.7.3",
+    "vite": "8.4.5"
+  }
+}

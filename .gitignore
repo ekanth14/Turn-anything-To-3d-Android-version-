@@ -1,0 +1,36 @@
+# Build outputs & caches
+target/
+node_modules/
+dist/
+apps/room-viewer/dist/
+apps/android-capture/.gradle/
+apps/android-capture/build/
+apps/android-capture/app/build/
+apps/android-capture/app/src/main/jniLibs/
+apps/android-capture/local.properties
+*.apk
+*.aab
+*.so
+
+# Personal captures, scans, textures, and generated 3D exports (keep private!)
+data/captures-in/
+data/scans/
+data/captures/
+data/exports/
+data/demos/
+data/web-assets/
+*.blend
+*.blend1
+*.glb
+*.ply
+*.f16z
+*.conf
+*.zip
+
+# Python & IDE
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.idea/
+*.iml
